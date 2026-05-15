@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Executive Notepad</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar" aria-label="Executive task summary">
+        <div>
+          <p class="eyebrow">Founder & CEO command notepad</p>
+          <h1>Executive Notepad</h1>
+          <p id="todayLabel" class="date-line"></p>
+        </div>
+        <div class="metrics" aria-label="Task metrics">
+          <div>
+            <span id="todayCount">0</span>
+            <small>Today</small>
+          </div>
+          <div>
+            <span id="upcomingCount">0</span>
+            <small>Upcoming</small>
+          </div>
+          <div>
+            <span id="decisionCount">0</span>
+            <small>Decisions</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="Task workspace">
+        <aside class="panel">
+          <div class="panel-header">
+            <h2>Add priority</h2>
+            <p>Capture commitments, follow-ups, and decisions.</p>
+          </div>
+
+          <form id="taskForm" class="task-form">
+            <label>
+              Task
+              <input id="taskTitle" name="title" type="text" placeholder="Investor update, board prep, hiring decision..." required>
+            </label>
+
+            <div class="field-row">
+              <label>
+                Date
+                <input id="taskDate" name="date" type="date" required>
+              </label>
+              <label>
+                Time
+                <input id="taskTime" name="time" type="time" required>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label>
+                Category
+                <select id="taskCategory" name="category">
+                  <option value="Leadership">Leadership</option>
+                  <option value="Strategy">Strategy</option>
+                  <option value="Board">Board</option>
+                  <option value="Investor">Investor</option>
+                  <option value="Hiring">Hiring</option>
+                  <option value="Customer">Customer</option>
+                  <option value="Decision">Decision</option>
+                  <option value="Personal">Personal</option>
+                </select>
+              </label>
+              <label>
+                Priority
+                <select id="taskPriority" name="priority">
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Owner / context
+              <input id="taskOwner" name="owner" type="text" placeholder="Self, COO, Board, Finance lead...">
+            </label>
+
+            <label>
+              Notes
+              <textarea id="taskNotes" name="notes" rows="4" placeholder="Outcome needed, key context, next action..."></textarea>
+            </label>
+
+            <button class="primary-action" type="submit">Add to notepad</button>
+          </form>
+        </aside>
+
+        <section class="notepad" aria-label="Executive notepad">
+          <div class="notepad-head">
+            <div>
+              <h2>Today's executive agenda</h2>
+              <p id="agendaSubhead">Tasks due today are shown first.</p>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Task filter">
+              <button class="tab active" type="button" data-filter="today">Today</button>
+              <button class="tab" type="button" data-filter="upcoming">Upcoming</button>
+              <button class="tab" type="button" data-filter="all">All</button>
+            </div>
+          </div>
+
+          <div class="toolbar" aria-label="Task tools">
+            <input id="searchTasks" type="search" placeholder="Search priorities, owners, notes...">
+            <select id="sortTasks" aria-label="Sort tasks">
+              <option value="time">Sort by time</option>
+              <option value="priority">Sort by priority</option>
+              <option value="category">Sort by category</option>
+            </select>
+          </div>
+
+          <div id="emptyState" class="empty-state hidden">
+            <strong>No tasks here yet.</strong>
+            <span>Add a priority to build today's executive agenda.</span>
+          </div>
+
+          <ol id="taskList" class="task-list" aria-live="polite"></ol>
+        </section>
+      </section>
+    </main>
+
+    <template id="taskTemplate">
+      <li class="task-item">
+        <label class="check-wrap">
+          <input class="complete-toggle" type="checkbox">
+          <span></span>
+        </label>
+        <div class="task-main">
+          <div class="task-line">
+            <h3></h3>
+            <span class="priority-pill"></span>
+          </div>
+          <div class="task-meta"></div>
+          <p class="task-notes"></p>
+        </div>
+        <button class="delete-task" type="button" aria-label="Delete task">x</button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
