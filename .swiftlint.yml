@@ -1,0 +1,38 @@
+strict: true
+included:
+  - apps/ios/Inkwell
+  - apps/ios/InkwellTests
+  - packages/InkEngine/Sources
+  - packages/InkEngine/Tests
+  - packages/DocumentFormat/Sources
+  - packages/DocumentFormat/Tests
+  - packages/SyncKit/Sources
+  - packages/SyncKit/Tests
+excluded:
+  - apps/ios/Inkwell/DesignSystem/DesignTokens.swift  # generated
+  - "**/.build"
+opt_in_rules:
+  - empty_count
+  - first_where
+  - contains_over_filter_count
+  - sorted_first_last
+  - toggle_bool
+  - unused_import
+  - fatal_error_message
+line_length:
+  warning: 130
+  error: 160
+identifier_name:
+  min_length: 1
+  excluded: [id, x, y, t, r, g, b, a]
+type_body_length:
+  warning: 300
+file_length:
+  warning: 500
+custom_rules:
+  no_hardcoded_ui_strings:
+    included: ".*/apps/ios/Inkwell/Features/.*\\.swift"
+    name: "Localise UI text"
+    regex: 'Text\("[^"]*[ ][^"]*"\)'
+    message: "Use a key from Localizable.xcstrings, not literal UI text."
+    severity: error

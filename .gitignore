@@ -1,0 +1,16 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcodeproj/
+*.xcworkspace/
+!packages/**/.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+apps/ios/Inkwell/Resources/Info.plist
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+node_modules/
+dist/
+.env*

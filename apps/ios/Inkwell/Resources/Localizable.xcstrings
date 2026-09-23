@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "en-IN",
+  "strings" : {
+    "library.empty.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en-IN" : { "stringUnit" : { "state" : "translated", "value" : "Start one from a template, import a PDF, or jot a quick note." } }
+      }
+    },
+    "library.empty.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en-IN" : { "stringUnit" : { "state" : "translated", "value" : "No notebooks yet" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

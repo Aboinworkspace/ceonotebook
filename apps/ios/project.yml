@@ -1,0 +1,61 @@
+name: Inkwell
+options:
+  bundleIdPrefix: com.legionvittor
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    DEVELOPMENT_TEAM: ""  # set locally; never commit a team ID you don't own
+packages:
+  InkEngine:
+    path: ../../packages/InkEngine
+  DocumentFormat:
+    path: ../../packages/DocumentFormat
+  SyncKit:
+    path: ../../packages/SyncKit
+targets:
+  Inkwell:
+    type: application
+    platform: iOS
+    supportedDestinations: [iOS, macCatalyst]
+    sources:
+      - path: Inkwell
+    dependencies:
+      - package: InkEngine
+      - package: DocumentFormat
+      - package: SyncKit
+    info:
+      path: Inkwell/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Inkwell
+        UILaunchScreen: {}
+        UIApplicationSupportsMultipleScenes: true
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~iphone:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.legionvittor.inkwell
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_EMIT_LOC_STRINGS: YES
+  InkwellTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [InkwellTests]
+    dependencies:
+      - target: Inkwell
+schemes:
+  Inkwell:
+    build:
+      targets:
+        Inkwell: all
+        InkwellTests: [test]
+    test:
+      targets: [InkwellTests]
